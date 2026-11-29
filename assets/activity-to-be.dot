@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="white", fontname="DejaVu Sans", fontsize=19, labelloc=t, pad=0.25, nodesep=0.32, ranksep=0.42, dpi=180];
+node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#345675", penwidth=1.25, margin="0.17,0.10"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677C", arrowsize=0.7, penwidth=1.15];
+start [shape=circle, label="", width=0.19, height=0.19, fixedsize=true, style=filled, fillcolor="#24384D", color="#24384D"];
+end [shape=doublecircle, label="", width=0.23, height=0.23, fixedsize=true, style=filled, fillcolor="#24384D", color="#24384D"];
+label="TO-BE — поиск с интеллектуальной системой (UML Activity)";
+start -> a;
+a [label="Специалист: задать отрасль и регион · FR-01"];
+b [label="Система: собрать и дедуплицировать\nкомпании · FR-02", fillcolor="#E3F1E9"];
+c [label="Система: выявить сигналы и сохранить\nпроверяемые основания · FR-03, FR-04", fillcolor="#E3F1E9"];
+d [label="Система: рассчитать баллы; отделить\nнеоценённые записи · FR-05", fillcolor="#E3F1E9"];
+e [label="Система: показать рейтинг и карточки\nFR-06, FR-08", fillcolor="#E3F1E9"];
+f [label="Специалист: проверить основания\nи выбрать компанию при наличии"] ;
+g [shape=diamond, label="Готовить предложение?", fillcolor="#FFF3D9", style=filled];
+h [label="Система: подготовить концепцию\nи черновик письма · FR-07", fillcolor="#E3F1E9"];
+i [label="Специалист: проверить и отредактировать\nчерновик вне системы перед отправкой"];
+a -> b -> c -> d -> e -> f -> g; g -> h [label="[да, оценена]"]; h -> i -> end; g -> end [label="[нет / не оценена]"];
+
+}

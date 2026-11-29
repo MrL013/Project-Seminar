@@ -1,0 +1,37 @@
+digraph G {
+graph [bgcolor="white", fontname="DejaVu Sans", fontsize=19, labelloc=t, pad=0.25, nodesep=0.32, ranksep=0.42, dpi=180];
+node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#345675", penwidth=1.25, margin="0.17,0.10"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677C", arrowsize=0.7, penwidth=1.15];
+start [shape=circle, label="", width=0.19, height=0.19, fixedsize=true, style=filled, fillcolor="#24384D", color="#24384D"];
+end [shape=doublecircle, label="", width=0.23, height=0.23, fixedsize=true, style=filled, fillcolor="#24384D", color="#24384D"];
+label="UML Activity — обработка поискового запроса";
+start -> access;
+access [label="Проверить пользователя и параметры\nFR-01 · NFR-03"];
+valid [shape=diamond, label="Допустимы?", fillcolor="#FFF3D9", style=filled];
+access -> valid;
+reject [label="Отклонить запрос", fillcolor="#FBE9E7"];
+valid -> reject [label="[нет]"]; reject -> end;
+job [label="Создать задание, вернуть ID\nи статус queued · FR-01, NFR-04"];
+valid -> job [label="[да]"];
+find [label="Найти компании в открытых источниках;\nнормализовать и устранить дубликаты · FR-02"];
+job -> find;
+found [shape=diamond, label="Есть необработанная\nкомпания?", fillcolor="#FFF3D9", style=filled]; loop [shape=diamond, label="", width=0.25, height=0.25, fixedsize=true, style=filled, fillcolor="#FFF3D9"]; find -> loop; loop -> found;
+collect [label="Получить страницы, извлечь сигналы;\nсохранить URL, время и выдержки · FR-03, FR-04"];
+found -> collect [label="[да]"];
+check [shape=diamond, label="Данных достаточно?", fillcolor="#FFF3D9", style=filled]; collect -> check;
+score [label="Рассчитать балл по версии правил;\nсохранить детализацию · FR-05, NFR-01"];
+unknown [label="Отметить как недостаточно данных;\nсохранить ошибку, если есть · NFR-02", fillcolor="#FBE9E7"];
+check -> score [label="[да]"]; check -> unknown [label="[нет]"];
+merge [shape=diamond, label="", width=0.25, height=0.25, fixedsize=true, style=filled, fillcolor="#FFF3D9"];
+score -> merge; unknown -> merge; merge -> loop [label="следующая"];
+rank [label="Опубликовать ранжированный список,\nотдельно — неоценённые компании\nFR-06, FR-08"];
+found -> rank [label="[нет]"];
+view [label="Открыть карточку и проверить основания\nFR-04, FR-06"];
+has [shape=diamond, label="Есть карточки?", fillcolor="#FFF3D9", style=filled]; rank -> has; has -> view [label="[да]"]; has -> end [label="[нет]"];
+want [shape=diamond, label="Нужен черновик?", fillcolor="#FFF3D9", style=filled]; view -> want;
+draft [label="Создать фоновое задание на концепцию\nи письмо; сохранить результат · FR-07, NFR-04"];
+want -> draft [label="[да, компания оценена]"]; want -> end [label="[нет / не оценена]"]; draft -> end;
+log [shape=note, label="На этапах обработки:\nстатусы, ошибки и события в журнале;\nограниченные повторы при сбоях\nNFR-02, NFR-05", fillcolor="#F2F4F6"];
+job -> log [style=dashed, arrowhead=none, constraint=false]; collect -> log [style=dashed, arrowhead=none, constraint=false];
+
+}
