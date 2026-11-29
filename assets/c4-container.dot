@@ -1,0 +1,25 @@
+digraph G {
+graph [bgcolor="white", fontname="DejaVu Sans", fontsize=19, labelloc=t, pad=0.25, nodesep=0.32, ranksep=0.42, dpi=180];
+node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#345675", penwidth=1.25, margin="0.17,0.10"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677C", arrowsize=0.7, penwidth=1.15];
+label="C4 — диаграмма контейнеров B2B-радара (уровень 2)";
+rankdir=TB;
+actor [label="Специалист веб-студии\n[Person]\nИщет и оценивает клиентов", fillcolor="#233D59", fontcolor=white, color="#233D59"];
+subgraph cluster_system {label="Интеллектуальная система выявления и ранжирования B2B-клиентов"; fontsize=14; fontname="DejaVu Sans"; color="#6C839B"; style="dashed,rounded"; margin=20;
+web [label="Веб-интерфейс\n[Container: браузерное приложение]\nПараметры поиска, рейтинг, карточки, история"];
+api [label="Backend API\n[Container: серверное приложение]\nАутентификация, проверка владельца,\nсоздание заданий, выдача результатов"];
+worker [label="Фоновый обработчик\n[Container: серверное приложение]\nСбор, дедупликация, извлечение сигналов,\nскоринг, формирование черновиков;\nтайм-ауты и ограниченные повторы"];
+db [shape=cylinder, style=filled, label="База данных\n[Container: реляционная СУБД]\nЗадания и статусы, компании, источники,\nсигналы, оценки, черновики, журнал", fillcolor="#DBE9F5"];
+web -> api [label="HTTPS/JSON: запросы, статус, результат"];
+api -> db [label="SQL: задания, доступ,\nчтение, журнал"];
+worker -> db [label="SQL: захват задания,\nзапись результата, журнал"];
+{rank=same; api; worker;}
+}
+public [label="Открытые цифровые источники\n[External Software Systems]\nКаталоги, публичные сайты компаний", fillcolor="#F2F4F6", color="#7B8793"];
+llm [label="Сервис языковой модели\n[External Software System]\nИзвлечение сигналов и генерация текста", fillcolor="#F2F4F6", color="#7B8793"];
+actor -> web [label="Работает через браузер / HTTPS"];
+worker -> public [label="HTTPS: поиск и\nразрешённые страницы"];
+worker -> llm [label="HTTPS/API:\nпубличный контекст; ответ"];
+public -> llm [style=invis];
+
+}

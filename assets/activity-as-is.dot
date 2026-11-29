@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="white", fontname="DejaVu Sans", fontsize=19, labelloc=t, pad=0.25, nodesep=0.32, ranksep=0.42, dpi=180];
+node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#345675", penwidth=1.25, margin="0.17,0.10"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677C", arrowsize=0.7, penwidth=1.15];
+start [shape=circle, label="", width=0.19, height=0.19, fixedsize=true, style=filled, fillcolor="#24384D", color="#24384D"];
+end [shape=doublecircle, label="", width=0.23, height=0.23, fixedsize=true, style=filled, fillcolor="#24384D", color="#24384D"];
+label="AS-IS — ручной поиск B2B-клиентов (UML Activity)";
+start -> a;
+a [label="Определить отрасль и регион"];
+b [label="Вручную искать компании\nв каталогах и поисковых системах"];
+c [shape=diamond, label="Есть следующая\nкомпания?", fillcolor="#FFF3D9", style=filled];
+d [label="Открыть сайт, изучить услуги,\nформы и клиентские сценарии"];
+e [label="Субъективно оценить потребность;\nвнести заметки в таблицу", fillcolor="#FBE9E7"];
+f [label="Вручную сопоставить компании\nи выбрать приоритетные", fillcolor="#FBE9E7"];
+g [label="Подготовить предложение и письмо"];
+loop [shape=diamond, label="", width=0.25, height=0.25, fixedsize=true, style=filled, fillcolor="#FFF3D9"]; a -> b -> loop -> c; c -> d [label="[да]"]; d -> e; e -> loop; c -> f [label="[нет]"]; f -> g -> end;
+
+}

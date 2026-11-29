@@ -1,0 +1,23 @@
+digraph G {
+graph [bgcolor="white", fontname="DejaVu Sans", fontsize=19, labelloc=t, pad=0.25, nodesep=0.32, ranksep=0.42, dpi=180];
+node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#345675", penwidth=1.25, margin="0.17,0.10"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677C", arrowsize=0.7, penwidth=1.15];
+label="ER-модель — логическая структура данных"; rankdir=TB; nodesep=0.50; ranksep=0.63;
+node [shape=plain, margin=0]; edge [dir=none, labeldistance=1.55, labelangle=28, fontsize=10];
+usr [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>USER</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">email (UQ), password_hash</TD></TR></TABLE>>];
+job [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>SEARCH_RUN</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id; FK user_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">industry, region, status</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">rules_version, criteria_snapshot</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">created_at, started_at, finished_at</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">attempt_count, lease_until</TD></TR></TABLE>>];
+company [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>COMPANY</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">canonical_key (UQ)</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">name, website, region, industry</TD></TR></TABLE>>];
+candidate [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>CANDIDATE</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id; FK search_run_id, company_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">status, score (nullable)</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">score_details, coverage</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">UQ (search_run_id, company_id)</TD></TR></TABLE>>];
+source [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>SOURCE_SNAPSHOT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id; FK candidate_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">url, fetched_at, fetch_status</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">excerpt</TD></TR></TABLE>>];
+signal [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>SIGNAL</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id; FK source_snapshot_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">signal_type, evidence_quote</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">description, confidence</TD></TR></TABLE>>];
+draft [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>PROPOSAL</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id; FK candidate_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">status, concept, email_draft</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">model_version, created_at</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">attempt_count, lease_until</TD></TR></TABLE>>];
+audit [label=<<TABLE BORDER="1" COLOR="#345675" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#345675"><FONT COLOR="white"><B>AUDIT_EVENT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">PK id; FK search_run_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">actor_type, event_type</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F8">level, details, created_at</TD></TR></TABLE>>];
+usr -> job [taillabel="1", headlabel="0..*", label="создаёт"];
+job -> candidate [taillabel="1", headlabel="0..*", label="содержит"];
+company -> candidate [taillabel="1", headlabel="0..*", label="оценивается в"];
+candidate -> source [taillabel="1", headlabel="0..*", label="подтверждается"];
+source -> signal [taillabel="1", headlabel="0..*", label="содержит"];
+candidate -> draft [taillabel="1", headlabel="0..*", label="имеет"];
+job -> audit [taillabel="1", headlabel="0..*", label="журналируется"];
+{rank=same; job; company;} {rank=same; candidate; audit;} {rank=same; source; draft;}
+}
